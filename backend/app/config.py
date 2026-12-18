@@ -17,10 +17,14 @@ class Settings:
 
     @property
     def SQLALCHEMY_DATABASE_URI(self) -> str:
-        database_url = os.getenv("DATABASE_URL") or os.getenv("MYSQL_URL")
+        database_url = os.getenv("DATABASE_URL") or os.getenv("POSTGRES_URL") or os.getenv("MYSQL_URL")
         if database_url:
             if database_url.startswith("mysql://"):
                 return database_url.replace("mysql://", "mysql+pymysql://", 1)
+            if database_url.startswith("postgres://"):
+                return database_url.replace("postgres://", "postgresql+psycopg://", 1)
+            if database_url.startswith("postgresql://"):
+                return database_url.replace("postgresql://", "postgresql+psycopg://", 1)
             return database_url
 
         # If individual MySQL/DB env vars exist (e.g. from Railway MySQL plugin)
@@ -44,8 +48,12 @@ class Settings:
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 # 24 hours
 
-    # Uploads
-    UPLOAD_DIR: str = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "uploads", "resumes"))
+    # Uploads (use /tmp on Vercel serverless functions where project root is read-only)
+    UPLOAD_DIR: str = (
+        "/tmp/uploads/resumes"
+        if os.getenv("VERCEL")
+        else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "uploads", "resumes"))
+    )
 
 settings = Settings()
 os.makedirs(settings.UPLOAD_DIR, exist_ok=True)

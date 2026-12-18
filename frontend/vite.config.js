@@ -22,5 +22,5 @@ export default defineConfig({
       }
     }
   ],
-  base: '/job_portal/',
+  base: '/JOB-PORTAL/',
 })
