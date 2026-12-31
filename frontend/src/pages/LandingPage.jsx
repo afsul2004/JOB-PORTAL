@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   Award,
   BellRing,
   Briefcase,
@@ -138,16 +137,6 @@ export const LandingPage = () => {
                 evaluated automatically against configurable eligibility rules—while Admin and HR teams
                 manage testing centres, shortlisting, and employee onboarding from one unified platform.
               </p>
-
-              <div className="hero-cta-group">
-                <Link to="/register" className="btn btn-primary hero-cta-btn">
-                  <span>Register as Candidate</span>
-                  <ArrowRight size={18} />
-                </Link>
-                <Link to="/login" className="btn btn-outline hero-cta-btn">
-                  <span>Login to Portal</span>
-                </Link>
-              </div>
 
               <div className="hero-trust-row">
                 <span className="hero-trust-item">
@@ -590,7 +579,7 @@ export const LandingPage = () => {
           </div>
         </section>
 
-        {/* 7. Bottom Call-to-Action Banner */}
+        {/* 7. Bottom Overview Banner */}
         <section className="cta-banner-section">
           <div className="landing-container">
             <div className="cta-banner">
@@ -598,17 +587,8 @@ export const LandingPage = () => {
                 <h2>Ready to Apply or Manage Recruitment?</h2>
                 <p>
                   Create your candidate account in minutes to apply for open roles and take your
-                  online assessment, or sign in to access your Admin or HR portal.
+                  online assessment, or sign in to access your Admin or HR portal using the header above.
                 </p>
-              </div>
-              <div className="cta-banner-actions">
-                <Link to="/register" className="btn btn-cta-white hero-cta-btn">
-                  <span>Register Now</span>
-                  <ArrowRight size={18} />
-                </Link>
-                <Link to="/login" className="btn btn-cta-ghost hero-cta-btn">
-                  <span>Login</span>
-                </Link>
               </div>
             </div>
           </div>
